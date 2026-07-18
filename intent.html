@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="成都石室中学团委秘书处 - 意向收集">
+    <title>意向收集 - 成都石室中学团委秘书处</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/pages.css">
+
+    <link rel="icon" type="image/jpeg" href="团秘.jpg">
+
+    <style>
+        /* ===== 顶部黄色提示条 ===== */
+        .toast-top {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100%);
+            z-index: 10001;
+            width: 90%;
+            max-width: 480px;
+            padding: 0.65rem 1.2rem;
+            border-radius: 0 0 12px 12px;
+            background: #fef9c3;
+            border-left: 4px solid #f59e0b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.2);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #92400e;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        .toast-top.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-top.fade-out {
+            transform: translateX(-50%) translateY(-100%);
+            opacity: 0;
+        }
+
+        .toast-top svg {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            color: #d97706;
+        }
+
+        /* ===== 遮罩层 ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ===== 居中弹窗卡片 ===== */
+        .modal-card {
+            overflow: hidden;
+            position: relative;
+            text-align: left;
+            border-radius: 16px;
+            max-width: 340px;
+            width: 90%;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            background-color: #fff;
+            transform: scale(0.85);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+        }
+
+        .modal-overlay.show .modal-card {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-dismiss {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background-color: #fff;
+            color: #9ca3af;
+            border: 2px solid #e5e7eb;
+            font-size: 1.1rem;
+            font-weight: 300;
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            line-height: 1;
+        }
+
+        .modal-dismiss:hover {
+            background-color: #ee0d0d;
+            border-color: #ee0d0d;
+            color: #fff;
+        }
+
+        .modal-header {
+            padding: 1.5rem 1.25rem 1rem;
+        }
+
+        .modal-icon {
+            display: flex;
+            margin: 0 auto;
+            background-color: #fef3c7;
+            flex-shrink: 0;
+            justify-content: center;
+            align-items: center;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 9999px;
+            animation: modal-icon-pulse 1.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes modal-icon-pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .modal-icon svg {
+            color: #f59e0b;
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .modal-content-area {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .modal-title {
+            color: #92400e;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.5rem;
+        }
+
+        .modal-message {
+            margin-top: 0.75rem;
+            color: #595b5f;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            text-align: left;
+            padding: 0 0.5rem;
+        }
+
+        .modal-actions {
+            margin: 1.25rem 1.25rem 1.5rem;
+        }
+
+        .modal-confirm-btn {
+            display: inline-flex;
+            padding: 0.65rem 1rem;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            color: #fff;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            font-weight: 600;
+            justify-content: center;
+            width: 100%;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-confirm-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+            filter: brightness(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header"></header>
+
+    <!-- 顶部黄色提示条 -->
+    <div class="toast-top" id="toastTop">
+        <svg stroke="currentColor" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 16h-1v-4h1m0-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+        </svg>
+        <span>请先阅读我们的温馨提示</span>
+    </div>
+
+    <!-- 居中弹窗 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <button type="button" class="modal-dismiss" id="modalDismiss">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" stroke="#f59e0b" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div class="modal-content-area">
+                    <span class="modal-title">温馨提示</span>
+                    <p class="modal-message">本问卷仅作为我们的初步意向收集，后面我们将会进行进班宣讲，将会向各班发放报名表格，本问卷不能替代报名表格，感谢您的支持与理解！</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="modal-confirm-btn" id="modalConfirm">好</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="page-hero">
+            <div class="page-hero-bg-text">意向收集</div>
+            <div class="container">
+                <h1 data-aos="fade-up">意向<span class="accent">收集</span></h1>
+                <p data-aos="fade-up" data-aos-delay="100">填写问卷，加入我们的大家庭</p>
+            </div>
+        </section>
+
+        <section class="intent-section">
+            <div class="container">
+                <div class="intent-container" data-aos="fade-up">
+                    <script type='text/javascript' src='https://v.wjx.cn/handler/jqemed.ashx?activity=YdPFJvK&width=750&source=iframe'></script>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="scripts/config.js"></script>
+    <script src="scripts/components.js" data-auto-load></script>
+    <script src="scripts/navigation.js"></script>
+    <script src="scripts/main.js"></script>
+
+    <script>
+        (function () {
+            var toast = document.getElementById('toastTop');
+            var overlay = document.getElementById('modalOverlay');
+            var dismissBtn = document.getElementById('modalDismiss');
+            var confirmBtn = document.getElementById('modalConfirm');
+
+            // 等导航栏渲染完成后计算位置
+            function showToast() {
+                var header = document.getElementById('main-header');
+                var headerBottom = header ? header.getBoundingClientRect().bottom + 8 : 80;
+                toast.style.top = headerBottom + 'px';
+                toast.style.borderRadius = '12px';
+                toast.classList.add('show');
+
+                // 3秒后淡出
+                setTimeout(function () {
+                    toast.classList.remove('show');
+                    toast.classList.add('fade-out');
+                }, 3000);
+            }
+
+            function showModal() {
+                overlay.classList.add('show');
+            }
+
+            function closeModal() {
+                overlay.classList.remove('show');
+                overlay.classList.add('hidden');
+            }
+
+            dismissBtn.addEventListener('click', closeModal);
+            confirmBtn.addEventListener('click', closeModal);
+
+            // 页面加载后弹出
+            window.addEventListener('load', function () {
+                setTimeout(function () {
+                    showToast();
+                    showModal();
+                }, 600);
+            });
+        })();
+    </script>
+
+</body>
+</html>
