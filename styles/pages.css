@@ -1267,4 +1267,46 @@
         padding: 0.8rem 1.5rem;
         font-size: 0.9rem;
     }
+
+    /* 联系我们移动端 */
+    .contact-section {
+        padding: 1rem 0 3rem;
+    }
+
+    .contact-intro {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+
+    .contact-cards {
+        gap: 1.2rem;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-card {
+        padding: 1.5rem 1.2rem;
+        min-width: 0;
+        width: 100%;
+        max-width: 320px;
+        flex: none;
+    }
+
+    .qr-wrapper {
+        width: 160px;
+        height: 160px;
+        margin-bottom: 1rem;
+    }
+
+    .contact-card .card-title {
+        font-size: 1.1rem;
+    }
+
+    .contact-card .card-desc {
+        font-size: 0.85rem;
+    }
+
+    .contact-note {
+        font-size: 0.8rem;
+    }
 }

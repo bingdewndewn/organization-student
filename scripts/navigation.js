@@ -81,53 +81,16 @@ class SiteNavigation {
     }
 
     initializeScrollBehavior() {
-        const isMobile = () => window.innerWidth <= 900;
-
-        const handleScroll = () => {
-            if (!isMobile()) return;
-
-            if (!this.ticking) {
-                requestAnimationFrame(() => {
-                    this.updateNavVisibility();
-                    this.ticking = false;
-                });
-                this.ticking = true;
-            }
-        };
-
+        // 移动端不再隐藏导航栏，仅保留滚动时的样式变化
         const handleResize = () => {
             const header = document.getElementById('main-header');
             if (!header) return;
-
-            if (!isMobile()) {
-                header.classList.remove('nav-hidden');
-            }
+            header.classList.remove('nav-hidden');
         };
 
-        window.addEventListener('scroll', handleScroll, { passive: true });
         window.addEventListener('resize', handleResize);
 
         handleResize();
-    }
-
-    updateNavVisibility() {
-        const header = document.getElementById('main-header');
-        if (!header) return;
-
-        const currentScrollY = window.scrollY;
-        const scrollThreshold = 100;
-
-        if (currentScrollY <= scrollThreshold) {
-            header.classList.remove('nav-hidden');
-        } else {
-            if (currentScrollY > this.lastScrollY) {
-                header.classList.add('nav-hidden');
-            } else {
-                header.classList.remove('nav-hidden');
-            }
-        }
-
-        this.lastScrollY = currentScrollY;
     }
 }
 
