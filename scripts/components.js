@@ -69,10 +69,7 @@ class ComponentLoader {
     }
 
     async loadAllCommonComponents() {
-        await Promise.all([
-            this.loadScrollProgress(),
-            this.loadFooter()
-        ]);
+        await this.loadScrollProgress();
         
         await new Promise(resolve => setTimeout(resolve, 100));
         
