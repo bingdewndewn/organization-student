@@ -5,8 +5,8 @@
 
 /* ---------- 自定义字体引入 ---------- */
 @font-face {
-    font-family: 'HYChengXingJ';
-    src: url('../Fonts/HYChengXingJ.ttf') format('truetype');
+    font-family: 'HYGuoTuChuangXinShanHaiJing';
+    src: url('../Fonts/HYGuoTuChuangXinShanHaiJing-75U.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -31,7 +31,7 @@
     --card-shadow: 0 5px 15px rgba(122, 162, 247, 0.1);
     --card-hover-shadow: 0 8px 25px rgba(122, 162, 247, 0.18);
 
-    --font-family: 'Poppins', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-family: 'HYGuoTuChuangXinShanHaiJing', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --border-radius-base: 10px;
     --border-radius-large: 16px;
     --border-radius-pill: 50px;
@@ -157,7 +157,7 @@ img {
 }
 
 .logo {
-    font-family: 'HYChengXingJ', 'Noto Sans SC', sans-serif;
+    font-family: 'HYGuoTuChuangXinShanHaiJing', 'Noto Sans SC', sans-serif;
     font-size: 1.5rem;
     font-weight: 800;
     color: var(--heading-color);

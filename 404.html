@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="页面未找到 - 成都石室中学团委秘书处">
+    <title>404 - 页面未找到</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/pages.css">
+
+    <link rel="icon" type="image/jpeg" href="团秘.jpg">
+
+    <style>
+        .page-404 {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 1rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-404-bg-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28vw;
+            font-weight: 900;
+            color: rgba(122, 162, 247, 0.06);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+            letter-spacing: -0.05em;
+            font-family: 'HYGuoTuChuangXinShanHaiJing', 'Noto Sans SC', sans-serif;
+        }
+
+        .page-404-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .error-code {
+            font-family: 'HYGuoTuChuangXinShanHaiJing', 'Noto Sans SC', sans-serif;
+            font-size: clamp(5rem, 18vw, 10rem);
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .error-title {
+            font-family: 'HYGuoTuChuangXinShanHaiJing', 'Noto Sans SC', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--heading-color);
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .error-desc {
+            font-size: 1rem;
+            color: var(--text-color);
+            opacity: 0.85;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .error-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.8rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .error-btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(122, 162, 247, 0.3);
+        }
+
+        .error-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(122, 162, 247, 0.4);
+            filter: brightness(1.05);
+            color: white;
+        }
+
+        .error-btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .error-btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .error-deco {
+            position: absolute;
+            pointer-events: none;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: floatY 6s ease-in-out infinite;
+        }
+
+        .error-deco.d1 { top: 20%; left: 10%; color: var(--primary-color); animation-delay: 0s; }
+        .error-deco.d2 { top: 30%; right: 12%; color: var(--accent-color); animation-delay: 1s; font-size: 1.8rem; }
+        .error-deco.d3 { bottom: 25%; left: 15%; color: var(--accent-color); animation-delay: 2s; font-size: 1.6rem; }
+        .error-deco.d4 { bottom: 30%; right: 10%; color: var(--primary-color); animation-delay: 0.5s; }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(8deg); }
+        }
+
+        @media (max-width: 480px) {
+            .error-title { font-size: 1.4rem; }
+            .error-desc { font-size: 0.9rem; }
+            .error-btn { padding: 0.6rem 1.4rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header"></header>
+
+    <main>
+        <section class="page-404">
+            <div class="page-404-bg-text">404</div>
+
+            <i class="fas fa-compass error-deco d1"></i>
+            <i class="fas fa-map-location-dot error-deco d2"></i>
+            <i class="fas fa-feather error-deco d3"></i>
+            <i class="fas fa-paper-plane error-deco d4"></i>
+
+            <div class="page-404-content">
+                <div class="error-code" data-aos="fade-down">404</div>
+                <h1 class="error-title" data-aos="fade-up" data-aos-delay="100">页面走丢了</h1>
+                <p class="error-desc" data-aos="fade-up" data-aos-delay="200">
+                    非常抱歉，您访问的页面不存在或已被移除。<br>
+                    也许是它藏在了时间线的某个角落，不如回到首页重新探索吧。
+                </p>
+                <div class="error-actions" data-aos="fade-up" data-aos-delay="300">
+                    <a href="index.html" class="error-btn error-btn-primary">
+                        <i class="fas fa-home"></i> 返回首页
+                    </a>
+                    <a href="activities.html" class="error-btn error-btn-secondary">
+                        <i class="fas fa-calendar-alt"></i> 活动集锦
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="scripts/config.js"></script>
+    <script src="scripts/components.js" data-auto-load></script>
+    <script src="scripts/navigation.js"></script>
+    <script src="scripts/main.js"></script>
+
+</body>
+</html>
