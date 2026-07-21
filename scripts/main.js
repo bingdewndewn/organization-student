@@ -29,6 +29,9 @@ function initDownloadButtons() {
     if (downloadBtns.length === 0) return;
 
     downloadBtns.forEach(btn => {
+        // 标记为弹窗模式的按钮（如 notice-detail-3/4）由页面自定义脚本处理
+        if (btn.dataset.modalOnly === 'true') return;
+
         btn.addEventListener('click', function() {
             if (btn.dataset.loading === '1') return;
             btn.dataset.loading = '1';

@@ -232,9 +232,14 @@
 
             function showEndIndicator() {
                 loaderEl.innerHTML =
-                    '<span class="end-line"></span>' +
-                    '已浏览全部活动' +
-                    '<span class="end-line"></span>';
+                    '<div class="timeline-end-section">' +
+                        '<div class="end-placeholder">' +
+                            '活动回顾内容可在 activities.html 中自行修改，时间线数据位于页面中部的 TIMELINE_DATA 数组。' +
+                        '</div>' +
+                        '<div class="end-image-wrapper">' +
+                            '<img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Chengdu%20Shishi%20Middle%20School%20Youth%20League%20Secretariat%20students%20group%20photo%20outdoor%20on%20campus%2C%20blue%20sky%20background%2C%20school%20building%2C%20students%20wearing%20school%20uniforms%2C%20happy%20and%20energetic%2C%20wide%20landscape%20photography&image_size=landscape_16_9" alt="活动集锦" class="end-image">' +
+                        '</div>' +
+                    '</div>';
                 loaderEl.classList.add('timeline-end');
             }
 
